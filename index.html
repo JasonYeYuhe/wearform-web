@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Wearform — Your wardrobe, on your form</title>
+<meta name="description" content="See your real clothes worn on a body shaped like you, and get styling that explains itself — all on your device. A private, on-device wardrobe app for iPhone." />
+<meta property="og:title" content="Wearform — Your wardrobe, on your form" />
+<meta property="og:description" content="Your real clothes, on your own body form, with explainable styling. Private and on-device." />
+<style>
+  :root {
+    --sage: #547556; --sage-light: #8FB591; --cream: #F4F0E6;
+    --ink: #1d1f1d; --muted: #5d635c; --card: #ffffff; --line: #e7e3d6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         color: var(--ink); background: var(--cream); -webkit-font-smoothing: antialiased; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  header { padding: 28px 0; display: flex; align-items: center; gap: 10px; }
+  .logo { width: 34px; height: 34px; border-radius: 9px; background: var(--sage);
+          display: grid; place-items: center; color: #fff; font-weight: 800; }
+  .brand { font-weight: 700; letter-spacing: -0.2px; }
+  .hero { padding: 40px 0 24px; text-align: center; }
+  h1 { font-size: clamp(34px, 7vw, 56px); line-height: 1.05; letter-spacing: -1px; }
+  .tag { color: var(--sage); font-weight: 600; margin-top: 6px; font-size: clamp(18px,3.5vw,22px); }
+  .sub { color: var(--muted); max-width: 540px; margin: 18px auto 0; font-size: 18px; }
+  .features { display: grid; gap: 14px; grid-template-columns: 1fr; margin: 36px 0; }
+  @media (min-width: 620px) { .features { grid-template-columns: repeat(3, 1fr); } }
+  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .feature .ic { font-size: 24px; }
+  .feature h3 { font-size: 16px; margin: 10px 0 4px; }
+  .feature p { color: var(--muted); font-size: 14px; }
+  .signup { background: var(--card); border: 1px solid var(--line); border-radius: 20px;
+            padding: 28px; text-align: center; margin: 8px 0 40px; }
+  .signup h2 { font-size: 22px; letter-spacing: -0.3px; }
+  .signup p { color: var(--muted); margin: 6px 0 18px; }
+  form { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
+  input[type=email] { flex: 1 1 240px; padding: 14px 16px; border: 1px solid var(--line);
+                      border-radius: 12px; font-size: 16px; background: #fff; }
+  button { padding: 14px 22px; border: 0; border-radius: 12px; background: var(--sage);
+           color: #fff; font-size: 16px; font-weight: 600; cursor: pointer; }
+  button:hover { background: #466547; }
+  .fine { color: var(--muted); font-size: 12px; margin-top: 14px; }
+  footer { border-top: 1px solid var(--line); padding: 24px 0 48px; color: var(--muted); font-size: 14px; }
+  .wedge { background: #eef1e8; border-radius: 14px; padding: 16px 18px; color: #3a443a;
+           font-size: 14px; margin-bottom: 36px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">W</div>
+      <div class="brand">Wearform</div>
+    </header>
+
+    <section class="hero">
+      <h1>Your wardrobe,<br />on your form.</h1>
+      <div class="tag">See your real clothes worn on a body shaped like you.</div>
+      <p class="sub">Snap your clothes, build outfits on a mannequin that matches your shape, and
+      get styling that explains itself — all private and on your device.</p>
+    </section>
+
+    <section class="features">
+      <div class="feature"><div class="ic">📷</div><h3>On-device cutouts</h3>
+        <p>Photograph a garment — the background is removed right on your iPhone.</p></div>
+      <div class="feature"><div class="ic">🧍</div><h3>On your form</h3>
+        <p>Preview every outfit on a 2.5D mannequin proportioned to you.</p></div>
+      <div class="feature"><div class="ic">✨</div><h3>Explainable styling</h3>
+        <p>Suggestions that tell you why — colour theory, occasion, weather.</p></div>
+    </section>
+
+    <div class="wedge">
+      <strong>Why Wearform?</strong> Big-tech try-on apps push you to buy new clothes; plain
+      closet apps can't show a look on your body. Wearform is the private crossroad: your real
+      clothes, your own body form, fully on-device.
+    </div>
+
+    <!-- Wire `action` to your email provider (Formspree / Mailchimp / Buttondown). -->
+    <section class="signup">
+      <h2>Get early access</h2>
+      <p>Join the TestFlight beta — we'll email you when it opens.</p>
+      <form action="https://formspree.io/f/your-form-id" method="POST">
+        <input type="email" name="email" placeholder="you@example.com" required />
+        <button type="submit">Notify me</button>
+      </form>
+      <div class="fine">No spam. Your email stays between us.</div>
+    </section>
+
+    <footer class="wrap" style="padding-left:0;padding-right:0;">
+      <div>Wearform · for iPhone · iOS 18+ · private &amp; on-device</div>
+      <div style="margin-top:6px;">© 2026 · <a href="mailto:hello@wearform.app" style="color:var(--sage);">hello@wearform.app</a></div>
+    </footer>
+  </div>
+</body>
+</html>

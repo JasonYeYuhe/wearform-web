@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Wearform — あなたの服を、あなたのかたちで</title>
-<meta name="description" content="あなたの体型に合わせたマネキンに、実物の服を着せて確認。着回し・コーデ計画・コスパ管理をこの一台で。完全オンデバイスのiPhone用クローゼットアプリ。" />
+<title>Wearform — 手持ちの服を、自分の体型の上に</title>
+<meta name="description" content="手持ちの服を、自分の体型プロポーションに合わせたフィギュア上に配置。iPhone向けのアウトフィットプランナー、カプセルワードローブ、着用回数あたりのコスト管理アプリ。アカウント登録不要、追跡なし。" />
 <link rel="canonical" href="https://jasonyeyuhe.github.io/wearform-web/ja/" />
 <link rel="alternate" hreflang="en" href="https://jasonyeyuhe.github.io/wearform-web/" />
 <link rel="alternate" hreflang="ja" href="https://jasonyeyuhe.github.io/wearform-web/ja/" />
 <link rel="alternate" hreflang="zh-Hans" href="https://jasonyeyuhe.github.io/wearform-web/zh/" />
 <link rel="alternate" hreflang="x-default" href="https://jasonyeyuhe.github.io/wearform-web/" />
 <meta name="apple-itunes-app" content="app-id=6781622378" />
-<meta property="og:title" content="Wearform — あなたの服を、あなたのかたちで" />
-<meta property="og:description" content="実物の服を、あなたの体型のマネキンで。理由を説明するコーデ提案。プライベート、オンデバイス。" />
+<meta property="og:title" content="Wearform — 手持ちの服を、自分の体型の上に" />
+<meta property="og:description" content="手持ちの実際の服を、自分の体型に合わせたフィギュア上に配置。選んだ理由がわかるスタイリング提案。アカウント登録不要、追跡なし。" />
 <meta property="og:image" content="https://jasonyeyuhe.github.io/wearform-web/assets/og.png" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jasonyeyuhe.github.io/wearform-web/ja/" />
@@ -25,7 +25,7 @@
   "operatingSystem": "iOS 18.0 or later",
   "applicationCategory": "LifestyleApplication",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "description": "Private digital wardrobe that shows outfits on a 2.5D mannequin proportioned to your body. On-device background removal, explainable styling suggestions, cost-per-wear tracking.",
+  "description": "Private digital wardrobe that arranges your garment cutouts on a configurable figure set to your proportions. On-device background removal, outfit suggestions that show their reasoning, cost-per-wear tracking.",
   "url": "https://jasonyeyuhe.github.io/wearform-web/",
   "downloadUrl": "https://apps.apple.com/app/id6781622378"
 }
@@ -34,11 +34,12 @@
   :root {
     --sage: #547556; --sage-light: #8FB591; --cream: #F4F0E6;
     --ink: #1d1f1d; --muted: #5d635c; --card: #ffffff; --line: #e7e3d6;
+    --soft: #eef1e8;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
          color: var(--ink); background: var(--cream); -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
   header { padding: 28px 0; display: flex; align-items: center; gap: 10px; }
   .logo { width: 34px; height: 34px; border-radius: 9px; background: var(--sage);
           display: grid; place-items: center; color: #fff; font-weight: 800; }
@@ -46,26 +47,81 @@
   .lang { margin-left: auto; font-size: 14px; }
   .lang a { color: var(--muted); text-decoration: none; margin-left: 12px; }
   .lang a:hover { color: var(--sage); }
-  .hero { padding: 36px 0 10px; text-align: center; }
+
+  section { padding: 44px 0; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase;
+             color: var(--sage); margin-bottom: 10px; }
+  h2 { font-size: clamp(24px, 4.4vw, 32px); line-height: 1.2; letter-spacing: -0.6px; }
+  .lede { color: var(--muted); font-size: 17px; margin-top: 12px; max-width: 640px; }
+
+  .hero { padding: 30px 0 6px; text-align: center; }
   h1 { font-size: clamp(34px, 7vw, 56px); line-height: 1.05; letter-spacing: -1px; }
-  .tag { color: var(--sage); font-weight: 600; margin-top: 6px; font-size: clamp(18px,3.5vw,22px); }
-  .sub { color: var(--muted); max-width: 560px; margin: 18px auto 0; font-size: 18px; }
+  .tag { color: var(--sage); font-weight: 600; margin-top: 8px; font-size: clamp(18px,3.5vw,22px); }
+  .sub { color: var(--muted); max-width: 580px; margin: 18px auto 0; font-size: 18px; }
   .cta { margin: 26px 0 8px; }
   .cta img { height: 54px; }
   .cta .fallback { display: inline-block; padding: 14px 26px; border-radius: 12px;
                    background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
   .fine { color: var(--muted); font-size: 13px; margin-top: 10px; }
-  .shots { display: flex; gap: 18px; justify-content: center; padding: 34px 0 8px; flex-wrap: wrap; }
-  .shots img { width: min(240px, 28vw); min-width: 170px; border-radius: 22px;
-               border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(29,31,29,.12); }
-  .features { display: grid; gap: 14px; grid-template-columns: 1fr; margin: 36px 0; }
-  @media (min-width: 620px) { .features { grid-template-columns: repeat(3, 1fr); } }
-  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
-  .feature .ic { font-size: 24px; }
-  .feature h3 { font-size: 16px; margin: 10px 0 4px; }
-  .feature p { color: var(--muted); font-size: 14px; }
-  .wedge { background: #eef1e8; border-radius: 14px; padding: 16px 18px; color: #3a443a;
-           font-size: 14px; margin-bottom: 36px; }
+
+  .shots { display: flex; gap: 18px; justify-content: center; padding: 30px 0 0; flex-wrap: wrap; }
+  .shot { text-align: center; }
+  .shot img { width: min(240px, 28vw); min-width: 170px; border-radius: 22px;
+              border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(29,31,29,.12); }
+  .shot figcaption { color: var(--muted); font-size: 13px; margin-top: 10px; max-width: 240px; }
+
+  .cards { display: grid; gap: 14px; grid-template-columns: 1fr; margin-top: 26px; }
+  @media (min-width: 620px) { .cards.c2 { grid-template-columns: repeat(2, 1fr); }
+                              .cards.c3 { grid-template-columns: repeat(3, 1fr); } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .card .ic { font-size: 24px; }
+  .card h3 { font-size: 16px; margin: 10px 0 4px; }
+  .card p { color: var(--muted); font-size: 14px; }
+
+  .steps { counter-reset: step; display: grid; gap: 12px; margin-top: 26px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+          padding: 18px 20px 18px 62px; position: relative; }
+  .step::before { counter-increment: step; content: counter(step, decimal-leading-zero);
+                  position: absolute; left: 20px; top: 18px; font-weight: 800; color: var(--sage-light);
+                  font-size: 18px; font-variant-numeric: tabular-nums; }
+  .step h3 { font-size: 16px; margin-bottom: 3px; }
+  .step p { color: var(--muted); font-size: 14px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chip { background: var(--soft); color: #3a443a; border-radius: 999px; padding: 6px 13px;
+          font-size: 13px; border: 1px solid #dfe5da; }
+
+  .tablewrap { overflow-x: auto; margin-top: 22px; border: 1px solid var(--line);
+               border-radius: 16px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 14px; }
+  th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font-size: 12px; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.yes { color: var(--sage); font-weight: 600; }
+  td.no { color: var(--muted); }
+
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+  .panel + .panel { margin-top: 14px; }
+  .panel h3 { font-size: 17px; margin-bottom: 6px; }
+  .panel p { color: var(--muted); font-size: 15px; }
+  .panel p + p { margin-top: 10px; }
+
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+            padding: 16px 18px; margin-top: 10px; }
+  details[open] { background: #fbfaf6; }
+  summary { cursor: pointer; font-weight: 600; font-size: 15px; list-style: none;
+            padding-right: 22px; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 0; top: 0; color: var(--sage); font-weight: 700; }
+  details[open] summary::after { content: "−"; }
+  details p { color: var(--muted); font-size: 14.5px; margin-top: 10px; }
+
+  .wedge { background: var(--soft); border-radius: 16px; padding: 20px 22px; color: #3a443a;
+           font-size: 15px; }
+  .note { background: var(--soft); border-radius: 16px; padding: 22px; font-size: 15px; color: #3a443a; }
+  .note .who { display: block; margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .closing { text-align: center; padding: 46px 0 10px; }
+  .closing .lede { margin-left: auto; margin-right: auto; }
   footer { border-top: 1px solid var(--line); padding: 24px 0 48px; color: var(--muted); font-size: 14px; }
   footer a { color: var(--sage); }
 </style>
@@ -79,50 +135,260 @@
     </header>
 
     <section class="hero">
-      <h1>あなたの服を、<br />あなたのかたちで。</h1>
-      <div class="tag">体型に合わせたマネキンに、実物の服を着せて確認。</div>
-      <p class="sub">服を撮影して、あなたの体型のマネキンでコーデを組む。理由がわかる提案も。すべて端末内で完結します。</p>
+      <h1>手持ちの服を、<br />自分の体型の上に。</h1>
+      <div class="tag">手持ちの服を、自分の体型プロポーションに合わせたフィギュアで確認。</div>
+      <p class="sub">一般的なクローゼットアプリは服を平坦なグリッド状に並べます。Wearformは入力された体型データからフィギュアを描画し、その上に実際の服を配置します。アカウント登録もトラッキングも不要で、写真が誰かのサーバーに送信されることもありません。</p>
       <div class="cta">
         <a href="https://apps.apple.com/app/id6781622378">
           <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp"
-               alt="App Storeでダウンロード"
-               onerror="this.replaceWith(Object.assign(document.createElement('a'),{href:'https://apps.apple.com/app/id6781622378',className:'fallback',textContent:'App Storeでダウンロード'}))" />
+               alt="App Storeからダウンロード"
+               onerror="this.replaceWith(Object.assign(document.createElement('a'),{href:'https://apps.apple.com/app/id6781622378',className:'fallback',textContent:'App Storeからダウンロード'}))" />
         </a>
       </div>
-      <div class="fine">無料 · iPhone · iOS 18+ · アカウント不要</div>
+      <div class="fine">無料 · iPhone · iOS 18以降 · アカウント登録不要</div>
     </section>
 
-    <section class="shots">
-      <img src="../assets/ja-style.png" alt="体型に合わせたマネキンでコーデを作成" loading="lazy" />
-      <img src="../assets/ja-foryou.png" alt="天気に合わせた、理由がわかるコーデ提案" loading="lazy" />
-      <img src="../assets/ja-me.png" alt="体型・身長を調整してマネキンを自分に合わせる" loading="lazy" />
+    <div class="shots">
+      <figure class="shot">
+        <img src="../assets/ja-style.png" alt="Wearformで自分の体型プロポーションに合わせたフィギュア上にコーディネートを作成" loading="lazy" />
+        <figcaption>スロットごとに1着ずつ、フィギュアに着せる。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../assets/ja-foryou.png" alt="天気を考慮し、選定理由が示されるコーディネート提案" loading="lazy" />
+        <figcaption>理由がわかるコーディネート提案。</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="../assets/ja-me.png" alt="フィギュアが自分のプロポーションと一致するように体格や身長を調整" loading="lazy" />
+        <figcaption>プロポーションを一度設定すれば、すべて連動します。</figcaption>
+      </figure>
+    </div>
+
+    <section>
+      <div class="eyebrow">従来との違い</div>
+      <h2>カタログではなく、クロッキー。</h2>
+      <p class="lede">衣服は体の上にあって初めて意味を成すため、デザイナーは人体のプロポーションを持つシンプルな素体である「クロッキー」の上にスケッチを描きます。多くのワードローブアプリは平坦なグリッド表示にとどまりますが、Wearformはあなたが調整したフィギュアの上に服を配置します。</p>
+      <div class="cards c3">
+        <div class="card"><div class="ic">📐</div><h3>自分の数値から生成</h3>
+          <p>体型タイプ（スリム、標準、アスリート、カーヴィー、プラス）を選択し、身長、体格、肩幅、ヒップ、腕や脚の長さを設定します。フィギュアはこれらの値に基づいて再描画されます。</p></div>
+        <div class="card"><div class="ic">👕</div><h3>体型に追従する配置</h3>
+          <p>服の配置と輪郭はフィギュアのプロポーションに連動するため、トップスは肩の近くに浮くのではなく、しっかりと肩の上に収まります。スライダーを調整すると、服もそれに合わせて動きます。</p></div>
+        <div class="card"><div class="ic">🤏</div><h3>位置やサイズの微調整</h3>
+          <p>服をドラッグやピンチ操作することで、位置やサイズを調整できます。配置はコーディネートごとに保存されるため、同じシャツでもスタイルごとに異なる着こなしを設定できます。</p></div>
+      </div>
+      <div class="wedge" style="margin-top:16px;">
+        <strong>できないこと：バーチャル試着ではありません。</strong> Wearformはあなたの写真に服を合成するものではなく、サイズが合うか、生地がどうドレープするか、実際の着心地がどうかを判断することはできません。着替える前に色合い、プロポーション、レイヤードを確認するためのものであり、体型の写真を要求することは一切ありません。
+      </div>
     </section>
 
-    <section class="features">
-      <div class="feature"><div class="ic">📷</div><h3>端末内で背景除去</h3>
-        <p>服を撮影すると、iPhoneの中で背景を自動除去。写真が端末の外に出ることはありません。</p></div>
-      <div class="feature"><div class="ic">🧍</div><h3>あなたの体型で</h3>
-        <p>体型・身長・肩幅・ヒップを合わせた2.5Dマネキンで、すべてのコーデをプレビュー。</p></div>
-      <div class="feature"><div class="ic">✨</div><h3>理由がわかる提案</h3>
-        <p>配色理論・シーン・今日の天気——「なぜ」まで教えてくれるコーデ提案。</p></div>
-      <div class="feature"><div class="ic">💰</div><h3>コスパ管理</h3>
-        <p>実際に着た回数を記録して、1着あたりのコスパを見える化。</p></div>
-      <div class="feature"><div class="ic">🧺</div><h3>着回し・衣替え</h3>
-        <p>色・季節・シーンで絞り込み。カレンダーでコーデを計画。</p></div>
-      <div class="feature"><div class="ic">🔒</div><h3>プライバシー最優先</h3>
-        <p>アカウント不要、トラッキングなし、外部解析なし。同期はiCloudプライベートのみ。</p></div>
+    <section>
+      <div class="eyebrow">使い方</div>
+      <h2>4つのステップで、あなたのワードローブに。</h2>
+      <div class="steps">
+        <div class="step"><h3>服の写真を撮る</h3>
+          <p>アプリ内で撮影するか、「写真」から選択するか、iOSの共有シートを使ってどこからでも追加できます（一度に最大10枚まで）。</p></div>
+        <div class="step"><h3>端末上で背景を切り抜き</h3>
+          <p>AppleのVisionフレームワークにより、デバイス上で服を切り抜きます。Wearformはカテゴリとメインカラーも自動推測して初期設定します（後から編集可能）。ブランド、素材、価格は識別しないため、ご自身で入力してください。</p></div>
+        <div class="step"><h3>フィギュアに着せる</h3>
+          <p>アイテムをタップして、トップス、ボトムス、ワンピース、アウター、靴、帽子などのスロットを埋めます。全体のバランスと色合いを確認し、コーディネートを保存します。</p></div>
+        <div class="step"><h3>着用を記録し、計画する</h3>
+          <p>ワンタップで着用を記録して1回あたりの着用コストの更新を確認でき、任意のデイリーリマインダーで計画したコーディネートを受け取ることもできます。</p></div>
+      </div>
     </section>
 
-    <div class="wedge">
-      <strong>なぜWearform?</strong> 試着系アプリは新しい服を買わせようとし、普通のクローゼットアプリは体型に着せて見せられません。Wearformはその間にある答え——実物の服を、あなたの体型で、完全に端末内で。
+    <section>
+      <div class="eyebrow">For You</div>
+      <h2>選定の理由がわかる提案。</h2>
+      <p class="lede">オケージョンを選択すると、Wearformは色の組み合わせ、フォーマル度、保温性、外気温などの明確なルールに基づいて手持ちの服を組み合わせます。すべての提案に選ばれた理由が表示されるため、そのロジックを確認し、必要に応じて変更できます。</p>
+      <div class="chips">
+        <span class="chip">ニュートラルカラーの組み合わせ</span>
+        <span class="chip">黒でシルエットを引き締め</span>
+        <span class="chip">カジュアルなシーンに最適</span>
+        <span class="chip">気温20°Cに適した組み合わせ</span>
+        <span class="chip">帽子でアクセントを追加</span>
+      </div>
+      <div class="cards c2">
+        <div class="card"><div class="ic">🎯</div><h3>6つのオケージョン</h3>
+          <p>カジュアル、スマートカジュアル、仕事、デート、フォーマル、スポーツの各シーンに応じたフォーマル度を設定。</p></div>
+        <div class="card"><div class="ic">🌤️</div><h3>当日の天気、または任意の気温</h3>
+          <p>許可とインターネット接続があれば、WearformはApple WeatherKitから現地の気象情報を取得します。許可しない場合は手動で気温を設定でき、提案機能は同様に動作します。</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="eyebrow">日々の活用</div>
+      <h2>手持ちの服をもっと有効に活用する。</h2>
+      <div class="cards c3">
+        <div class="card"><div class="ic">💰</div><h3>着用1回あたりのコスト</h3>
+          <p>服の購入価格を入力して着用を記録していくと、Wearformが着用1回あたりのコストを自動計算し、元が取れたアイテムを確認できます。</p></div>
+        <div class="card"><div class="ic">🔍</div><h3>必要な服を素早く検索</h3>
+          <p>名前で検索したり、色、季節、オケージョン、または一度も着ていない服で絞り込むことができます。</p></div>
+        <div class="card"><div class="ic">📅</div><h3>事前に計画</h3>
+          <p>保存したコーディネートをカレンダーの日付に割り当て、ウィジェットを使ってホーム画面で今日の服装を確認できます。日付の割り当てはPro機能です。</p></div>
+        <div class="card"><div class="ic">🔔</div><h3>控えめな通知</h3>
+          <p>選んだコーディネートを任意のデイリーリマインダーでお知らせします。スマートフォン上でスケジュールされるローカル通知であり、プッシュサーバーは介在しません。</p></div>
+        <div class="card"><div class="ic">🏷️</div><h3>細かな情報管理</h3>
+          <p>服ごとにブランド、価格、暖かさ、季節、タグ、メモを記録でき、あなたが把握している情報をクローゼットにも反映できます。</p></div>
+        <div class="card"><div class="ic">📊</div><h3>あなただけのデータ</h3>
+          <p>連続着用日数、未着用アイテム数、ワードローブ全体の総額など、データはすべて端末内に保持され、あなただけに表示されます。</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="eyebrow">プライバシー</div>
+      <h2>曖昧ではなく、正確な明記。</h2>
+      <p class="lede">プライバシーに関する説明は意図的に曖昧にされがちです。ここでは、端末外に送信される部分を含め、あなたのデータがどのように扱われるかを具体的に説明します。</p>
+      <div class="panel">
+        <h3>Wearformのサーバーは存在しません</h3>
+        <p>開発者が運用するバックエンド、アカウントシステム、ワードローブのデータベースはどこにも存在しません。開発者があなたのクローゼットのサーバー側コピーを保持することはなく、閲覧する手段もありません。</p>
+      </div>
+      <div class="panel">
+        <h3>写真は端末内で処理されます</h3>
+        <p>背景の切り抜き、色の検出、カテゴリの推測はすべて、AppleのVisionフレームワークを介してローカルで実行されます。元の写真がWearformのサーバーや外部の画像処理サービスに送信されることは一切ありません。</p>
+        <p>iCloud同期をオンにすると、背景を切り抜いた服の画像はあなた専用のプライベートなiCloudデータベースに保存され、他のデバイスでも表示できるようになります。これは開発者のものではなく、あなた自身のAppleアカウントとiCloudストレージを使用します。</p>
+      </div>
+      <div class="panel">
+        <h3>同期はプライベートなiCloudで行われ、任意です</h3>
+        <p>WearformはプライベートなCloudKitデータベースと同期します。Appleは、プライベートデータベースのレコードは開発者ポータル上で開発者から閲覧できないと明記しています。iCloudをオフにすれば、ワードローブのデータは単にその1台のデバイス内にとどまります。</p>
+        <p>プライベート同期はバックアップと同じではありません。Appleアカウント、利用可能なiCloudストレージ容量、およびAppleのサービス状況に依存します。</p>
+      </div>
+      <div class="panel">
+        <h3>オプトアウトする必要すらありません</h3>
+        <p>Wearformへの会員登録、広告識別子、サードパーティ製アナリティクスSDKは一切なく、App Tracking Transparencyのプロンプトもありません。Wearformが他のアプリやウェブサイトをまたいであなたを追跡することはないためです。App Storeのプライバシーラベルには<strong>Data Not Collected</strong>（データの収集なし）と表示されます。なお、利用を選択したAppleのサービス（iCloud、天気、購入処理）は、それぞれ独自の処理を行います。</p>
+        <p>利用状況の分析データは端末内にとどまります。任意の「診断情報を共有」ボタンは、タップした場合にのみ回数と処理時間のみを送信し、写真やアイテム名が送信されることは決してありません。</p>
+      </div>
+      <div class="panel">
+        <h3>削除は完全に削除されることを意味します</h3>
+        <p>「Me」タブの「すべてのデータを削除」を実行すると、服、コーディネート、計画、切り抜き画像、体型プロファイル、設定、端末内の統計データが削除されます。同期は変更内容を反映するため、これらの削除はプライベートなiCloudコピーにも反映されます。アプリ単体を削除することとは異なりますので、同期されたレコードも完全に消去したい場合は、アプリ内の削除機能をご利用ください。</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="eyebrow">機能の境界線</div>
+      <h2>Wearformが対象としないこと。</h2>
+      <p class="lede">インストール前にこれらを知っておくことで、不要なダウンロードを防ぐことができます。</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>対象外の機能</th><th>その理由</th></tr></thead>
+          <tbody>
+            <tr><td>自身の写真を使ったリアルなバーチャル試着</td>
+                <td>これには誰かのサーバー上にあなたの体型写真を送信する必要があり、実物には存在しない質感を捏造してしまいます。Wearformは代わりに描画されたフィギュアを使用し、体型写真を求めることは決してありません。</td></tr>
+            <tr><td>サイズ感やフィット感の予測</td>
+                <td>フィギュアは色、プロポーション、レイヤードを比較するためのものです。Mサイズがフィットするかどうかや、生地の落ち感までは判断できません。</td></tr>
+            <tr><td>ショップ機能、フィード、アフィリエイトリンク</td>
+                <td>Wearformはあなたが服を購入しても一切の収益を得ません。すでにクローゼットにある服を中心に設計されています。</td></tr>
+            <tr><td>ソーシャルネットワーク機能</td>
+                <td>プロフィール、フォロワー、他のユーザーへのワードローブ共有機能はありません。</td></tr>
+            <tr><td>ボディスキャナー機能</td>
+                <td>プロポーションは設定したスライダーの値に基づきます。カメラによる計測や生体認証データは使用しません。</td></tr>
+            <tr><td>完全自動のカタログ化</td>
+                <td>各アイテムの写真はご自身で撮影します。Wearformはカテゴリと色を推測しますが、ブランド、価格、タグの入力はご自身で行っていただきます。</td></tr>
+            <tr><td>Android、iPad、ウェブ版への対応</td>
+                <td>iPhone（iOS 18以降）専用に設計されています。Androidアプリ、ウェブアプリ、iPadに最適化されたUIはありません。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="eyebrow">料金プラン</div>
+      <h2>無料版でも本格的なワードローブアプリです。</h2>
+      <p class="lede">以下は現在無料版に含まれている機能の一覧です。Proでは提案の制限が解除され、カレンダーによる計画機能が利用可能になります。</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>&nbsp;</th><th>無料版</th><th>Pro</th></tr></thead>
+          <tbody>
+            <tr><td>アイテムとコーディネートの無制限登録</td><td class="yes">利用可能</td><td class="yes">利用可能</td></tr>
+            <tr><td>体型プロポーションに合わせたフィギュア</td><td class="yes">利用可能</td><td class="yes">利用可能</td></tr>
+            <tr><td>デバイス上での背景切り抜き</td><td class="yes">利用可能</td><td class="yes">利用可能</td></tr>
+            <tr><td>着用の記録と1回あたりのコスト計算</td><td class="yes">利用可能</td><td class="yes">利用可能</td></tr>
+            <tr><td>検索、フィルター、タグ、メモ</td><td class="yes">利用可能</td><td class="yes">利用可能</td></tr>
+            <tr><td>iCloud同期、ウィジェット、デイリーリマインダー</td><td class="yes">利用可能</td><td class="yes">利用可能</td></tr>
+            <tr><td>コーディネート提案</td><td class="no">1件ずつ</td><td class="yes">すべて</td></tr>
+            <tr><td>カレンダーの日付へのコーディネート割り当て</td><td class="no">閲覧のみ</td><td class="yes">利用可能</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine" style="margin-top:14px;">米国での価格：Wearform Proは、自動更新サブスクリプションとして月額4.99ドルまたは年額29.99ドル、あるいは現行アプリの買い切り（1回限りの購入）として59.99ドルです。地域ごとの価格はストアによって異なります。購入前にApp Storeに表示される価格が正式な請求価格となります。月額および年額プランは、Appleアカウントで解約するまで自動的に更新されます。買い切りはサブスクリプションではありません。アプリを削除しても有効なサブスクリプションは解約されません。支払いを停止しても、すでに追加したデータが削除されることはありません。</p>
+    </section>
+
+    <section id="faq">
+      <div class="eyebrow">よくある質問</div>
+      <h2>インストールする前に。</h2>
+
+      <details><summary>最初に手持ちの服をすべて撮影する必要がありますか？</summary>
+        <p>いいえ、むしろそうすべきではありません。まずは普段よく着るアイテムから始めて、使いたいときに順次追加してください。トップス1着とパンツ1着があればコーディネートを作成できます。Wearformがあなたの代わりにクローゼットを管理することはできず、服の登録作業がまったく手間いらずであるかのように偽ることもありません。</p></details>
+
+      <details><summary>フィギュアはバーチャル試着室ですか？</summary>
+        <p>いいえ。色合い、プロポーション、レイヤード、配置を比較するための調整可能なクロッキーです。サイズが合うか、生地がどのようにドレープするか、実際の着心地がどうかを判断することはできません。最終的な確認は鏡で行ってください。</p></details>
+
+      <details><summary>体型写真をアップロードする必要はありますか？</summary>
+        <p>一切ありません。Wearformが体をスキャンしたり、写真から体型を推測することはありません。体型タイプを選択し、身長、体格、肩幅、ヒップ、腕や脚の長さをスライダーで設定するだけです。</p></details>
+
+      <details><summary>鏡で全身写真を撮るだけでは不十分ですか？</summary>
+        <p>すでに着用しているコーディネートを確認するなら鏡の写真のほうが適しています。Wearformは、実際に着替える前に、毎回同じフィギュアの上で組み合わせを比較するためのものであり、実際に試着する手間の惜しい組み合わせも手軽に試せます。</p></details>
+
+      <details><summary>撮影した服の写真は実際どう処理されますか？</summary>
+        <p>元の写真はiPhone上で背景切り抜き処理が行われ、Wearformのサーバーや外部の画像処理サービスに送信されることはありません。iCloud同期がオンの場合、切り抜かれた服の画像は他のデバイスと同期するために、あなた専用のプライベートなiCloudデータベースに保存されます。</p></details>
+
+      <details><summary>開発者にクローゼットの内容は見えますか？</summary>
+        <p>閲覧するための開発者運用の外部アカウントシステムやワードローブのデータベースは存在しません。同期されたレコードはユーザー個人のプライベートなCloudKitデータベースに保存され、Appleは開発者ポータル上で開発者から閲覧できないと明記しています。</p></details>
+
+      <details><summary>オフラインでも動作しますか？</summary>
+        <p>ワードローブ、フィギュア、コーディネート作成、着用記録、端末内での画像処理はすべて、Wearformのサーバーを介さずローカルデータで動作します。リアルタイムの天気情報、iCloud同期、購入や購入の復元には、Appleのサービスとインターネット接続が必要です。</p></details>
+
+      <details><summary>提案はAIによるものですか？</summary>
+        <p>いいえ。AIと謳うのは簡単ですが、そうではありません。色、オケージョン、フォーマル度、保温性、気温に関する明確なルールに基づいて生成されるため、ブラックボックスなスコアではなく、それぞれの提案の具体的な理由を確認できます。</p></details>
+
+      <details><summary>切り抜きの精度は、実際のところどの程度ですか？</summary>
+        <p>良好ですが、魔法ではありません。背景の除去精度は写真に左右されます。無地でコントラストのある背景に服を1着だけ平置きするか吊るし、アイテム全体をフレーム内に収めて撮影すると、輪郭がきれいに切り抜かれます。散らかった背景、強い影、暗い色の台に置かれた暗い色の服などはうまく処理できない場合がありますが、通常はもう一度撮影すれば解決します。</p></details>
+
+      <details><summary>VoiceOverや大きな文字サイズに対応していますか？</summary>
+        <p>Wearformは標準のiOSコントロールを使用しているため、多くの部分はデフォルトで正しく動作します。しかし、このバージョンで適切なアクセシビリティ監査を実施したわけではありません。検証していない対応レベルをほのめかすよりは、その旨を正直にお伝えしたいと考えています。VoiceOver、大きな文字サイズ、コントラストを上げる、視覚効果を減らすなどの機能が必要な場合は、ダウンロード前にメールでお問い合わせいただければ、現在のビルドの正確な状況を率直にお伝えします。</p></details>
+
+      <details><summary>データをエクスポートできますか？</summary>
+        <p>現時点ではできません。アプリ内に「すべてのデータを削除」する機能はありますが、現時点では完全なワードローブのエクスポート機能はないため、iCloud同期をエクスポートの代わりとして扱わないでください。エクスポート機能が必要な場合はメールでお知らせください。要望が多い機能は開発優先度を引き上げます。</p></details>
+
+      <details><summary>なぜ位置情報の取得を求めるのですか？</summary>
+        <p>現在地の天気をApple WeatherKitに問い合わせるためだけであり、許可した場合にのみ使用されます。許可しない場合でも、気温スライダーを手動で設定すれば同様に機能します。</p></details>
+
+      <details><summary>開発者がアプリの保守をやめたらどうなりますか？</summary>
+        <p>ワードローブのデータはWearformのバックエンドに依存していないため、突然サーバーが停止して使えなくなることはなく、同期データもあなた自身のAppleアカウントに保持されます。ただし、個人開発者が将来にわたるiOSの互換性、App Storeでの配信継続、サポートを無期限に保証することはできません。個人開発のアプリを利用する際は、その点を率直にご検討ください。</p></details>
+
+      <details><summary>なぜまだレビューがないのですか？</summary>
+        <p>Wearformは2026年8月11日にリリースされたばかりで、まだ公開レビューが集まっていません。個人開発者による初期段階のアプリです。無料版、このページに記載された機能の境界線、そして開発者への直接の連絡窓口が、現時点で提供できる判断材料です。</p></details>
+
+      <details><summary>不具合が起きたときのサポート体制は？</summary>
+        <p>開発者本人がメール（<a href="mailto:yyyyy.yeyuhe@gmail.com">yyyyy.yeyuhe@gmail.com</a>）で対応します。サポート窓口や返信時間の保証はありませんが、初期ユーザーからの不具合報告は次期リリースの優先順位に直結します。</p></details>
+
+      <details><summary>利用可能な地域と言語は？</summary>
+        <p>中国本土を除くほとんどの地域のApp Storeで利用可能で、英語、日本語、簡体字中国語に対応しています。</p></details>
+    </section>
+
+    <section class="closing">
+      <h2>手持ちの服を、見つめ直す。</h2>
+      <p class="lede">自分のプロポーションを持ったフィギュアの上で。外部にデータを漏らさないiPhoneの中で。</p>
+      <div class="cta">
+        <a href="https://apps.apple.com/app/id6781622378">
+          <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/ja-jp"
+               alt="App Storeからダウンロード"
+               onerror="this.replaceWith(Object.assign(document.createElement('a'),{href:'https://apps.apple.com/app/id6781622378',className:'fallback',textContent:'App Storeからダウンロード'}))" />
+        </a>
+      </div>
+      <div class="fine">無料 · iPhone · iOS 18以降</div>
+    </section>
+
+    <div class="note">
+      <strong>開発者より。</strong> グリッド上では良さそうに見えても、実際に着てみるとしっくりこないコーディネートを何度も組んでしまっていたことからWearformを開発しました。個人開発のプロジェクトで、今月リリースされたばかりのため、レビューもまだほとんどありません。もし不具合や不足している機能があれば、メールでお知らせいただくのが改善への一番の近道です。
+      <span class="who">— 個人開発者、Jason</span>
     </div>
 
     <footer>
-      <div>Wearform · iPhone用 · iOS 18+ · プライベート＆オンデバイス</div>
+      <div>Wearform · iPhone向け · iOS 18以降 · アカウント登録不要・追跡なし</div>
       <div style="margin-top:6px;">
         <a href="../privacy.html">プライバシー</a> · <a href="../terms.html">利用規約</a> ·
         <a href="mailto:yyyyy.yeyuhe@gmail.com">yyyyy.yeyuhe@gmail.com</a>
       </div>
+      <div style="margin-top:6px;">製品情報は2026年8月17日に最終確認されました。機能、価格、提供地域は変更される場合があります。請求条件についてはApp Storeの購入画面の情報が正式な基準となります。</div>
       <div style="margin-top:6px;">© 2026</div>
     </footer>
   </div>

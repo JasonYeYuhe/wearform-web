@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Wearform — Your wardrobe, on your form</title>
-<meta name="description" content="See your real clothes worn on a body shaped like you. Outfit planner, capsule wardrobe and cost-per-wear tracker — private, on-device, for iPhone." />
+<meta name="description" content="Arrange the clothes you already own on a figure set to your own proportions. Outfit planner, capsule wardrobe and cost-per-wear tracker for iPhone — no account, no tracking." />
 <link rel="canonical" href="https://jasonyeyuhe.github.io/wearform-web/" />
 <link rel="alternate" hreflang="en" href="https://jasonyeyuhe.github.io/wearform-web/" />
 <link rel="alternate" hreflang="ja" href="https://jasonyeyuhe.github.io/wearform-web/ja/" />
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://jasonyeyuhe.github.io/wearform-web/" />
 <meta name="apple-itunes-app" content="app-id=6781622378" />
 <meta property="og:title" content="Wearform — Your wardrobe, on your form" />
-<meta property="og:description" content="Your real clothes, on a body shaped like you, with styling that explains itself. Private and on-device." />
+<meta property="og:description" content="Your real clothes, on a figure set to your proportions, with styling that shows its reasoning. No account, no tracking." />
 <meta property="og:image" content="https://jasonyeyuhe.github.io/wearform-web/assets/og.png" />
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://jasonyeyuhe.github.io/wearform-web/" />
@@ -25,7 +25,7 @@
   "operatingSystem": "iOS 18.0 or later",
   "applicationCategory": "LifestyleApplication",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-  "description": "Private digital wardrobe that shows outfits on a 2.5D mannequin proportioned to your body. On-device background removal, explainable styling suggestions, cost-per-wear tracking.",
+  "description": "Private digital wardrobe that arranges your garment cutouts on a configurable figure set to your proportions. On-device background removal, outfit suggestions that show their reasoning, cost-per-wear tracking.",
   "url": "https://jasonyeyuhe.github.io/wearform-web/",
   "downloadUrl": "https://apps.apple.com/app/id6781622378"
 }
@@ -34,11 +34,12 @@
   :root {
     --sage: #547556; --sage-light: #8FB591; --cream: #F4F0E6;
     --ink: #1d1f1d; --muted: #5d635c; --card: #ffffff; --line: #e7e3d6;
+    --soft: #eef1e8;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body { font: 16px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
          color: var(--ink); background: var(--cream); -webkit-font-smoothing: antialiased; }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 24px; }
   header { padding: 28px 0; display: flex; align-items: center; gap: 10px; }
   .logo { width: 34px; height: 34px; border-radius: 9px; background: var(--sage);
           display: grid; place-items: center; color: #fff; font-weight: 800; }
@@ -46,26 +47,81 @@
   .lang { margin-left: auto; font-size: 14px; }
   .lang a { color: var(--muted); text-decoration: none; margin-left: 12px; }
   .lang a:hover { color: var(--sage); }
-  .hero { padding: 36px 0 10px; text-align: center; }
+
+  section { padding: 44px 0; }
+  .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase;
+             color: var(--sage); margin-bottom: 10px; }
+  h2 { font-size: clamp(24px, 4.4vw, 32px); line-height: 1.2; letter-spacing: -0.6px; }
+  .lede { color: var(--muted); font-size: 17px; margin-top: 12px; max-width: 640px; }
+
+  .hero { padding: 30px 0 6px; text-align: center; }
   h1 { font-size: clamp(34px, 7vw, 56px); line-height: 1.05; letter-spacing: -1px; }
-  .tag { color: var(--sage); font-weight: 600; margin-top: 6px; font-size: clamp(18px,3.5vw,22px); }
-  .sub { color: var(--muted); max-width: 560px; margin: 18px auto 0; font-size: 18px; }
+  .tag { color: var(--sage); font-weight: 600; margin-top: 8px; font-size: clamp(18px,3.5vw,22px); }
+  .sub { color: var(--muted); max-width: 580px; margin: 18px auto 0; font-size: 18px; }
   .cta { margin: 26px 0 8px; }
   .cta img { height: 54px; }
   .cta .fallback { display: inline-block; padding: 14px 26px; border-radius: 12px;
                    background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
   .fine { color: var(--muted); font-size: 13px; margin-top: 10px; }
-  .shots { display: flex; gap: 18px; justify-content: center; padding: 34px 0 8px; flex-wrap: wrap; }
-  .shots img { width: min(240px, 28vw); min-width: 170px; border-radius: 22px;
-               border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(29,31,29,.12); }
-  .features { display: grid; gap: 14px; grid-template-columns: 1fr; margin: 36px 0; }
-  @media (min-width: 620px) { .features { grid-template-columns: repeat(3, 1fr); } }
-  .feature { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
-  .feature .ic { font-size: 24px; }
-  .feature h3 { font-size: 16px; margin: 10px 0 4px; }
-  .feature p { color: var(--muted); font-size: 14px; }
-  .wedge { background: #eef1e8; border-radius: 14px; padding: 16px 18px; color: #3a443a;
-           font-size: 14px; margin-bottom: 36px; }
+
+  .shots { display: flex; gap: 18px; justify-content: center; padding: 30px 0 0; flex-wrap: wrap; }
+  .shot { text-align: center; }
+  .shot img { width: min(240px, 28vw); min-width: 170px; border-radius: 22px;
+              border: 1px solid var(--line); box-shadow: 0 12px 32px rgba(29,31,29,.12); }
+  .shot figcaption { color: var(--muted); font-size: 13px; margin-top: 10px; max-width: 240px; }
+
+  .cards { display: grid; gap: 14px; grid-template-columns: 1fr; margin-top: 26px; }
+  @media (min-width: 620px) { .cards.c2 { grid-template-columns: repeat(2, 1fr); }
+                              .cards.c3 { grid-template-columns: repeat(3, 1fr); } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .card .ic { font-size: 24px; }
+  .card h3 { font-size: 16px; margin: 10px 0 4px; }
+  .card p { color: var(--muted); font-size: 14px; }
+
+  .steps { counter-reset: step; display: grid; gap: 12px; margin-top: 26px; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+          padding: 18px 20px 18px 62px; position: relative; }
+  .step::before { counter-increment: step; content: counter(step, decimal-leading-zero);
+                  position: absolute; left: 20px; top: 18px; font-weight: 800; color: var(--sage-light);
+                  font-size: 18px; font-variant-numeric: tabular-nums; }
+  .step h3 { font-size: 16px; margin-bottom: 3px; }
+  .step p { color: var(--muted); font-size: 14px; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chip { background: var(--soft); color: #3a443a; border-radius: 999px; padding: 6px 13px;
+          font-size: 13px; border: 1px solid #dfe5da; }
+
+  .tablewrap { overflow-x: auto; margin-top: 22px; border: 1px solid var(--line);
+               border-radius: 16px; background: var(--card); }
+  table { border-collapse: collapse; width: 100%; min-width: 520px; font-size: 14px; }
+  th, td { text-align: left; padding: 13px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  thead th { font-size: 12px; letter-spacing: .5px; text-transform: uppercase; color: var(--muted); }
+  tbody tr:last-child td { border-bottom: 0; }
+  td.yes { color: var(--sage); font-weight: 600; }
+  td.no { color: var(--muted); }
+
+  .panel { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 24px; }
+  .panel + .panel { margin-top: 14px; }
+  .panel h3 { font-size: 17px; margin-bottom: 6px; }
+  .panel p { color: var(--muted); font-size: 15px; }
+  .panel p + p { margin-top: 10px; }
+
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+            padding: 16px 18px; margin-top: 10px; }
+  details[open] { background: #fbfaf6; }
+  summary { cursor: pointer; font-weight: 600; font-size: 15px; list-style: none;
+            padding-right: 22px; position: relative; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; position: absolute; right: 0; top: 0; color: var(--sage); font-weight: 700; }
+  details[open] summary::after { content: "−"; }
+  details p { color: var(--muted); font-size: 14.5px; margin-top: 10px; }
+
+  .wedge { background: var(--soft); border-radius: 16px; padding: 20px 22px; color: #3a443a;
+           font-size: 15px; }
+  .note { background: var(--soft); border-radius: 16px; padding: 22px; font-size: 15px; color: #3a443a; }
+  .note .who { display: block; margin-top: 12px; font-size: 13px; color: var(--muted); }
+  .closing { text-align: center; padding: 46px 0 10px; }
+  .closing .lede { margin-left: auto; margin-right: auto; }
   footer { border-top: 1px solid var(--line); padding: 24px 0 48px; color: var(--muted); font-size: 14px; }
   footer a { color: var(--sage); }
 </style>
@@ -80,9 +136,10 @@
 
     <section class="hero">
       <h1>Your wardrobe,<br />on your form.</h1>
-      <div class="tag">See your real clothes worn on a body shaped like you.</div>
-      <p class="sub">Snap your clothes, build outfits on a mannequin that matches your shape, and
-      get styling that explains itself — all private and on your device.</p>
+      <div class="tag">See the clothes you own on a figure set to your proportions.</div>
+      <p class="sub">Most closet apps file your clothes into a flat grid. Wearform draws a figure
+      from the measurements you enter and arranges your real garments on it — no account, no
+      tracking, and no photos sent to anyone's server.</p>
       <div class="cta">
         <a href="https://apps.apple.com/app/id6781622378">
           <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us"
@@ -93,39 +150,336 @@
       <div class="fine">Free · iPhone · iOS 18+ · no account needed</div>
     </section>
 
-    <section class="shots">
-      <img src="assets/en-style.png" alt="Building an outfit on a body-proportioned mannequin in Wearform" loading="lazy" />
-      <img src="assets/en-foryou.png" alt="Weather-aware outfit suggestions that explain their reasoning" loading="lazy" />
-      <img src="assets/en-me.png" alt="Adjusting body type and height so the mannequin matches you" loading="lazy" />
+    <div class="shots">
+      <figure class="shot">
+        <img src="assets/en-style.png" alt="Building an outfit on a figure set to your proportions in Wearform" loading="lazy" />
+        <figcaption>Dress the figure, one piece per slot.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/en-foryou.png" alt="Weather-aware outfit suggestions that show their reasoning" loading="lazy" />
+        <figcaption>Suggestions that show their reasoning.</figcaption>
+      </figure>
+      <figure class="shot">
+        <img src="assets/en-me.png" alt="Adjusting body type and height so the figure matches your proportions" loading="lazy" />
+        <figcaption>Set the proportions once; everything follows.</figcaption>
+      </figure>
+    </div>
+
+    <section>
+      <div class="eyebrow">The difference</div>
+      <h2>A croquis, not a catalogue.</h2>
+      <p class="lede">Designers sketch on a croquis — a plain figure with human proportions —
+      because a garment only makes sense on a body. Most wardrobe apps stop at the flat grid.
+      Wearform puts the outfit on a figure you've shaped.</p>
+      <div class="cards c3">
+        <div class="card"><div class="ic">📐</div><h3>Built from your numbers</h3>
+          <p>Pick a body type — slim, average, athletic, curvy, plus — then set height, build,
+          shoulders, hips, arm and leg length. The figure is redrawn from those values.</p></div>
+        <div class="card"><div class="ic">👕</div><h3>Placement follows the shape</h3>
+          <p>Garment placement and outline respond to the figure's proportions, so a top sits on
+          your shoulders rather than floating near them. Change the sliders and the clothes move with them.</p></div>
+        <div class="card"><div class="ic">🤏</div><h3>Nudge anything</h3>
+          <p>Drag or pinch a piece to move and resize it. The placement saves with that outfit, so
+          the same shirt can sit differently in two different looks.</p></div>
+      </div>
+      <div class="wedge" style="margin-top:16px;">
+        <strong>What it is not: a fitting room.</strong> Wearform doesn't paste your clothes onto a
+        photo of you, and it can't tell you whether a size fits, how a fabric drapes, or how
+        something will feel. It's for judging colour, proportion and layering before you get
+        dressed — and it never needs a photo of your body to do it.
+      </div>
     </section>
 
-    <section class="features">
-      <div class="feature"><div class="ic">📷</div><h3>On-device cutouts</h3>
-        <p>Photograph a garment — the background is removed right on your iPhone. No photo ever leaves your device.</p></div>
-      <div class="feature"><div class="ic">🧍</div><h3>On your form</h3>
-        <p>Preview every outfit on a 2.5D mannequin proportioned to you — body type, height, shoulders, hips.</p></div>
-      <div class="feature"><div class="ic">✨</div><h3>Explainable styling</h3>
-        <p>Suggestions that tell you why — colour theory, occasion, today's weather.</p></div>
-      <div class="feature"><div class="ic">💰</div><h3>Cost per wear</h3>
-        <p>Track what you actually wear, so your wardrobe earns its keep.</p></div>
-      <div class="feature"><div class="ic">🧺</div><h3>Capsule-ready</h3>
-        <p>Filter by colour, season and occasion. Plan looks on a calendar.</p></div>
-      <div class="feature"><div class="ic">🔒</div><h3>Private by design</h3>
-        <p>No accounts, no tracking, no third-party analytics. iCloud private sync only.</p></div>
+    <section>
+      <div class="eyebrow">How it works</div>
+      <h2>Four steps, then it's just your wardrobe.</h2>
+      <div class="steps">
+        <div class="step"><h3>Photograph a garment</h3>
+          <p>Shoot it in the app, pick it from Photos, or send it in from anywhere with the iOS
+          share sheet — up to ten images at a time.</p></div>
+        <div class="step"><h3>The background comes off, on your phone</h3>
+          <p>Apple's Vision framework cuts the garment out on the device. Wearform also makes an
+          editable first guess at the category and the dominant colour. It doesn't identify brands,
+          materials or prices — those are yours to fill in.</p></div>
+        <div class="step"><h3>Dress the figure</h3>
+          <p>Tap items to fill the slots: top, bottom, dress, outerwear, shoes, hat. Judge the
+          proportion and the colour together, then save the look.</p></div>
+        <div class="step"><h3>Wear it, log it, plan it</h3>
+          <p>Tap once to log a wear, watch cost per wear update, and let an optional daily reminder
+          tell you what you planned.</p></div>
+      </div>
     </section>
 
-    <div class="wedge">
-      <strong>Why Wearform?</strong> Big-tech try-on apps push you to buy new clothes; plain
-      closet apps can't show a look on your body. Wearform is the private crossroad: your real
-      clothes, your own body form, fully on-device.
+    <section>
+      <div class="eyebrow">For You</div>
+      <h2>Suggestions that show their working.</h2>
+      <p class="lede">Pick an occasion and Wearform pairs pieces you already own using explicit
+      rules — colour relationships, formality, warmth and the temperature outside. Every suggestion
+      carries the reasons it was made, so you can see the logic and overrule it.</p>
+      <div class="chips">
+        <span class="chip">Neutral pairing</span>
+        <span class="chip">Black anchors the silhouette</span>
+        <span class="chip">Suits casual settings</span>
+        <span class="chip">Good for 20°C</span>
+        <span class="chip">Hat adds an accent</span>
+      </div>
+      <div class="cards c2">
+        <div class="card"><div class="ic">🎯</div><h3>Six occasions</h3>
+          <p>Casual, smart casual, work, date, formal, sport — each with its own formality target.</p></div>
+        <div class="card"><div class="ic">🌤️</div><h3>Today's weather, or any temperature</h3>
+          <p>With your permission and a connection, Wearform asks Apple WeatherKit for local
+          conditions. Decline it and set the temperature by hand instead — the suggestions work the same.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="eyebrow">Day to day</div>
+      <h2>Get more out of what you already own.</h2>
+      <div class="cards c3">
+        <div class="card"><div class="ic">💰</div><h3>Cost per wear</h3>
+          <p>Enter what a piece cost and log wears as you go; Wearform keeps the running cost per
+          wearing so you can see which buys earned their money.</p></div>
+        <div class="card"><div class="ic">🔍</div><h3>Find anything</h3>
+          <p>Search by name, or filter by colour, season, occasion, or the pieces you've never
+          worn at all.</p></div>
+        <div class="card"><div class="ic">📅</div><h3>Plan ahead</h3>
+          <p>Assign saved looks to days on the calendar, and see today's on your Home Screen with
+          the widget. Assigning a day is a Pro feature.</p></div>
+        <div class="card"><div class="ic">🔔</div><h3>A quiet nudge</h3>
+          <p>An optional daily reminder with your outfit pick. It's a local notification scheduled
+          on your phone — there's no push server involved.</p></div>
+        <div class="card"><div class="ic">🏷️</div><h3>The details</h3>
+          <p>Brand, price, warmth, season, tags and notes per garment, so the closet knows what
+          you know.</p></div>
+        <div class="card"><div class="ic">📊</div><h3>Your own numbers</h3>
+          <p>Wear streaks, never-worn counts, wardrobe value — kept on your device and shown only
+          to you.</p></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="eyebrow">Privacy</div>
+      <h2>Stated precisely, not broadly.</h2>
+      <p class="lede">Privacy copy is usually vague on purpose. Here is specifically what happens
+      to your data, including the parts that leave the phone.</p>
+      <div class="panel">
+        <h3>There is no Wearform server</h3>
+        <p>No developer-operated backend, no account system, no wardrobe database anywhere. The
+        developer does not keep a server-side copy of your closet and has no way to browse it.</p>
+      </div>
+      <div class="panel">
+        <h3>Your photos are processed on the phone</h3>
+        <p>Background removal, colour detection and the category guess all run locally through
+        Apple's Vision framework. Your original photo is never sent to a Wearform server or to any
+        outside image service.</p>
+        <p>If you turn on iCloud sync, the background-removed garment image is stored in your own
+        private iCloud database so it can appear on your other devices — your Apple account, using
+        your iCloud storage, not the developer's.</p>
+      </div>
+      <div class="panel">
+        <h3>Sync is your private iCloud, and it's optional</h3>
+        <p>Wearform mirrors into your private CloudKit database. Apple states that private-database
+        records are not visible to a developer in the developer portal. Turn iCloud off and the
+        wardrobe simply stays on the one device.</p>
+        <p>Private sync is not the same as a backup: it depends on your Apple account, your
+        available iCloud storage and Apple's services.</p>
+      </div>
+      <div class="panel">
+        <h3>Nothing to opt out of</h3>
+        <p>No Wearform sign-up, no advertising identifier, no third-party analytics SDK, and no
+        App Tracking Transparency prompt — because Wearform does not track you across apps or
+        websites. The App Store privacy label reads <strong>Data Not Collected</strong>. Apple
+        services you choose to use — iCloud, weather, purchases — still do their own processing.</p>
+        <p>Usage insights stay on the phone. The optional “Share diagnostics” button sends counts
+        and timings only, never photos or item names, and only when you tap it.</p>
+      </div>
+      <div class="panel">
+        <h3>Deleting means deleting</h3>
+        <p>“Delete all my data” in the Me tab removes your garments, outfits, plans, cutout images,
+        body profile, settings and on-device metrics. Because sync mirrors changes, those deletions
+        propagate to your private iCloud copy as well. Deleting the app on its own is not the same
+        thing — use the in-app control if you want the synced records gone.</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="eyebrow">Honest boundaries</div>
+      <h2>What Wearform isn't.</h2>
+      <p class="lede">Knowing this before you install saves you a download.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Not this</th><th>Because</th></tr></thead>
+          <tbody>
+            <tr><td>Photoreal try-on on a photo of you</td>
+                <td>That needs photos of your body on someone's servers, and it invents fabric that
+                    isn't there. Wearform uses a drawn figure instead, and never asks for a body photo.</td></tr>
+            <tr><td>A fit or size predictor</td>
+                <td>The figure compares colour, proportion and layering. It can't tell you whether
+                    a medium fits or how a fabric falls.</td></tr>
+            <tr><td>A shop, a feed, or affiliate links</td>
+                <td>Wearform earns nothing when you buy clothes. It's built around the clothes
+                    already in your closet.</td></tr>
+            <tr><td>A social network</td>
+                <td>No profiles, no followers, no sharing your wardrobe with other users.</td></tr>
+            <tr><td>A body scanner</td>
+                <td>Proportions come from sliders you set. No camera measurement, no biometrics.</td></tr>
+            <tr><td>Automatic cataloguing</td>
+                <td>You photograph each piece. Wearform guesses the category and colour; brands,
+                    prices and tags are yours to enter.</td></tr>
+            <tr><td>On Android, iPad or the web</td>
+                <td>Designed for iPhone, iOS 18 or later. There's no Android app, no web app, and
+                    no iPad-optimized interface.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="eyebrow">Pricing</div>
+      <h2>The free version is a real wardrobe app.</h2>
+      <p class="lede">Everything below is what the free version includes today. Pro lifts the limit
+      on suggestions and unlocks calendar planning.</p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>&nbsp;</th><th>Free</th><th>Pro</th></tr></thead>
+          <tbody>
+            <tr><td>Unlimited garments and outfits</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><td>The figure, set to your proportions</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><td>On-device cutouts</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><td>Wear logging and cost per wear</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><td>Search, filters, tags and notes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><td>iCloud sync, widget, daily reminder</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+            <tr><td>Outfit suggestions</td><td class="no">One at a time</td><td class="yes">Every one</td></tr>
+            <tr><td>Assigning outfits to calendar days</td><td class="no">View only</td><td class="yes">Yes</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="fine" style="margin-top:14px;">US pricing: Wearform Pro is $4.99 per month or
+      $29.99 per year as an auto-renewing subscription, or $59.99 as a one-time purchase for the
+      current app. Local prices differ by storefront — your App Store shows the binding price
+      before you buy. Monthly and yearly plans renew automatically through your Apple account until
+      you cancel there; the one-time purchase is not a subscription. Deleting the app does not
+      cancel an active subscription. If you stop paying, nothing you've already added is removed.</p>
+    </section>
+
+    <section id="faq">
+      <div class="eyebrow">Questions</div>
+      <h2>Before you install.</h2>
+
+      <details><summary>Do I have to photograph my whole wardrobe first?</summary>
+        <p>No, and you probably shouldn't. Start with the pieces you actually reach for and add
+        others when you want to use them — one top and one pair of trousers is enough to build an
+        outfit. Wearform can't maintain the closet for you, and it doesn't pretend the cataloguing
+        is effortless.</p></details>
+
+      <details><summary>Is the figure a virtual fitting room?</summary>
+        <p>No. It's a configurable croquis for comparing colour, proportion, layering and
+        placement. It can't tell you whether a size fits, how fabric will drape, or how an outfit
+        will feel to wear. The mirror still has the final say.</p></details>
+
+      <details><summary>Do I need to upload a photo of my body?</summary>
+        <p>Never. Wearform doesn't scan your body or estimate anything from a photo. You pick a
+        body type and move sliders for height, build, shoulders, hips, arm and leg length.</p></details>
+
+      <details><summary>Why not just take mirror photos?</summary>
+        <p>A mirror photo is better for an outfit you've already put on. Wearform is for comparing
+        combinations before you get dressed, against the same figure each time — including the
+        combinations you'd never bother physically trying.</p></details>
+
+      <details><summary>What actually happens to my garment photos?</summary>
+        <p>The original photo is processed on your iPhone to remove the background and is not sent
+        to a Wearform server or any outside image service. If iCloud sync is on, the
+        background-removed garment image is stored in your own private iCloud database so it can
+        reach your other devices.</p></details>
+
+      <details><summary>Can the developer see my closet?</summary>
+        <p>There is no developer-operated account system or wardrobe database to see it with.
+        Synced records live in your private CloudKit database, which Apple states is not visible to
+        developers in the developer portal.</p></details>
+
+      <details><summary>Does it work offline?</summary>
+        <p>The wardrobe, the figure, outfit building, wear logging and the on-device image
+        processing all work from local data with no Wearform server involved. Live weather, iCloud
+        sync, and purchases or restoring them need Apple's services and a connection.</p></details>
+
+      <details><summary>Are the suggestions AI?</summary>
+        <p>No — and it would be easy to claim otherwise. They come from explicit rules over colour,
+        occasion, formality, warmth and temperature, which is exactly why each one can show you its
+        reasons instead of an unexplained score.</p></details>
+
+      <details><summary>How good are the cutouts, really?</summary>
+        <p>Good, not magic. Background removal depends on the photo: one garment, laid flat or
+        hung against a plain contrasting background, with the whole item in frame, gives a clean
+        edge. Busy backgrounds, hard shadows and dark clothes on dark surfaces are where it
+        struggles — usually a second photo fixes it.</p></details>
+
+      <details><summary>Is it accessible with VoiceOver or large text?</summary>
+        <p>Wearform uses standard iOS controls, so much of it behaves correctly by default — but I
+        haven't put this version through a proper accessibility audit, and I'd rather say that than
+        imply a level of support I haven't verified. If you depend on VoiceOver, larger text,
+        increased contrast or reduced motion, email me before you download and I'll tell you
+        honestly where the current build stands.</p></details>
+
+      <details><summary>Can I export my data?</summary>
+        <p>Not yet. There is an in-app “Delete all my data” control, but no full wardrobe export
+        today, so please don't treat iCloud sync as a substitute for one. If an export matters to
+        you, say so by email — it's the kind of request that moves up the list.</p></details>
+
+      <details><summary>Why does a wardrobe app want my location?</summary>
+        <p>Only to ask Apple WeatherKit what the weather is where you are, and only if you allow
+        it. Decline and the temperature slider does the same job by hand.</p></details>
+
+      <details><summary>What happens to my wardrobe if you stop maintaining the app?</summary>
+        <p>Your closet doesn't depend on a Wearform backend, so there's no server that can be
+        switched off underneath it, and synced data sits in your own Apple account. What no
+        independent developer can promise is indefinite iOS compatibility, App Store availability
+        or support — that's worth weighing honestly before you rely on any one-person app.</p></details>
+
+      <details><summary>Why are there no reviews yet?</summary>
+        <p>Wearform launched on 11 August 2026 and hasn't collected public ratings yet. It's an
+        early app from one developer. The free version, the boundaries listed on this page, and a
+        direct line to that developer are the evidence available today.</p></details>
+
+      <details><summary>Who helps me when something breaks?</summary>
+        <p>One person, by email: <a href="mailto:yyyyy.yeyuhe@gmail.com">yyyyy.yeyuhe@gmail.com</a>.
+        There's no support desk and no guaranteed response time, but bug reports from early users
+        genuinely set the order of the next release.</p></details>
+
+      <details><summary>Where is it available, and in what languages?</summary>
+        <p>The App Store in most regions — not mainland China — in English, Japanese and Simplified
+        Chinese.</p></details>
+    </section>
+
+    <section class="closing">
+      <h2>See what you already own.</h2>
+      <p class="lede">On a figure with your proportions, on a phone that keeps it to itself.</p>
+      <div class="cta">
+        <a href="https://apps.apple.com/app/id6781622378">
+          <img src="https://toolbox.marketingtools.apple.com/api/v2/badges/download-on-the-app-store/black/en-us"
+               alt="Download on the App Store"
+               onerror="this.replaceWith(Object.assign(document.createElement('a'),{href:'https://apps.apple.com/app/id6781622378',className:'fallback',textContent:'Download on the App Store'}))" />
+        </a>
+      </div>
+      <div class="fine">Free · iPhone · iOS 18+</div>
+    </section>
+
+    <div class="note">
+      <strong>From the developer.</strong> I built Wearform because I kept planning outfits that
+      looked right in a grid and wrong on me. It's a one-person project, it launched this month,
+      and it has barely any reviews yet — so if something is broken or missing, writing to me is
+      the fastest way to get it changed.
+      <span class="who">— Jason, sole developer</span>
     </div>
 
     <footer>
-      <div>Wearform · for iPhone · iOS 18+ · private &amp; on-device</div>
+      <div>Wearform · for iPhone · iOS 18+ · no account, no tracking</div>
       <div style="margin-top:6px;">
         <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> ·
         <a href="mailto:yyyyy.yeyuhe@gmail.com">yyyyy.yeyuhe@gmail.com</a>
       </div>
+      <div style="margin-top:6px;">Product details last verified 17 August 2026. Features, prices
+      and regional availability change; the App Store purchase screen is the source of truth for
+      billing terms.</div>
       <div style="margin-top:6px;">© 2026</div>
     </footer>
   </div>

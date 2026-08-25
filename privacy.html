@@ -13,19 +13,36 @@
 </head>
 <body>
   <h1>Privacy Policy</h1>
-  <p class="muted">Last updated: June 27, 2026.</p>
+  <p class="muted">Last updated: August 21, 2026.</p>
 
-  <p><strong>Wearform is private by design.</strong> Your clothing photos, wardrobe, body
-  shape, and usage data are processed and stored <strong>on your device</strong>. We do not
-  operate accounts, and we do not collect, transmit, sell, or share your personal data.</p>
+  <p><strong>Wearform is private by design.</strong> Your clothing photos, wardrobe, body shape
+  and usage data are processed <strong>on your device</strong>. There is no Wearform server and no
+  Wearform account, and we do not collect, sell or share your personal data. If you turn on iCloud
+  sync, your wardrobe records and saved garment images mirror into <strong>your own private iCloud
+  database</strong> — your Apple account and your iCloud storage, not ours. See
+  <a href="#icloud">iCloud sync</a> below.</p>
 
-  <h2>What stays on your device</h2>
+  <h2>What Wearform stores</h2>
   <ul>
-    <li>Photos of your clothes and their background-removed cutouts.</li>
+    <li>One garment image per item — the background-removed cutout, or the photo itself where
+    background removal finds no clear subject. Your photo library is not copied: Wearform keeps
+    this one image per item and nothing else from a photo you take or pick.</li>
     <li>Your wardrobe, outfits, tags, notes, and wear history.</li>
     <li>Your body-shape settings (sliders only — no face or body scan).</li>
     <li>Usage insights (e.g. time-to-first-outfit), kept on-device for your own view.</li>
   </ul>
+  <p class="muted">With iCloud sync on, everything in that list except the on-device usage
+  insights mirrors to your private iCloud database. With it off, it all stays on the one
+  device.</p>
+
+  <h2 id="icloud">iCloud sync (optional)</h2>
+  <p>Wearform mirrors into your <strong>private</strong> CloudKit database. Apple states that
+  private-database records are not visible to a developer in the developer portal. Turn iCloud off
+  and your wardrobe simply stays on the one device. Private sync is not the same as a backup: it
+  depends on your Apple account, your available iCloud storage and Apple's services.</p>
+  <p>Your original photo is never sent to a Wearform server or to any outside image service —
+  there is no such server. What Wearform saves for each item, and therefore what syncs, is the
+  garment image described above.</p>
 
   <h2>No tracking, no third-party SDKs</h2>
   <p>Wearform contains no advertising or third-party analytics SDKs and does not use the
@@ -37,13 +54,17 @@
     Apple WeatherKit to fetch the forecast. It is not stored or shared by us.</li>
     <li><strong>Purchases</strong>: subscriptions are processed by Apple; we never see your
     payment details.</li>
-    <li><strong>Realistic try-on (future, opt-in)</strong>: if enabled, only your own photo is
-    sent to the try-on provider when you tap Generate, with your consent.</li>
+    <li><strong>Realistic try-on</strong>: not a feature of this app. If it is ever added it
+    will be opt-in, and only your own photo would be sent to a try-on provider, with your explicit
+    consent at the time.</li>
   </ul>
 
   <h2>Your control</h2>
-  <p>You can delete all of your data at any time in <em>Me → Delete all my data</em>, or by
-  deleting the app.</p>
+  <p>You can delete all of your data at any time in <em>Me → Delete all my data</em>. That
+  removes your garments, outfits, plans, saved garment images, body profile, settings and
+  on-device metrics — and because sync mirrors changes, those deletions propagate to your private
+  iCloud copy as well. <strong>Deleting the app on its own is not the same thing:</strong> use the
+  in-app control if you want the synced records gone.</p>
 
   <h2>Children</h2>
   <p>Wearform is not directed to children under 13.</p>
